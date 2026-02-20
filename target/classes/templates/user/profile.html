@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Mon profil – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Mon profil</h1>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="profile-grid">
+            <!-- User Info Card -->
+            <div class="detail-card">
+                <div class="detail-header">
+                    <span class="profile-avatar">👤</span>
+                    <div>
+                        <h2 th:text="${user.username}">Username</h2>
+                        <span class="badge" th:class="'badge ' + (${user.role.name() == 'ADMIN'} ? 'badge-blue' : 'badge-green')"
+                              th:text="${user.role}"></span>
+                    </div>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Email</span>
+                        <span class="detail-value" th:text="${user.email}"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Rôle</span>
+                        <span class="detail-value" th:text="${user.role}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Account Card -->
+            <div class="detail-card" th:if="${user.bankAccount != null}">
+                <h3 class="card-section-title">🏦 Compte bancaire</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Titulaire</span>
+                        <span class="detail-value"
+                              th:text="${user.bankAccount.ownerFirstName + ' ' + user.bankAccount.ownerLastName}"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">IBAN</span>
+                        <span class="detail-value iban" th:text="${user.bankAccount.iban}"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Devise</span>
+                        <span class="detail-value" th:text="${user.bankAccount.currency}"></span>
+                    </div>
+                    <div class="detail-item highlight">
+                        <span class="detail-label">Solde</span>
+                        <span class="detail-value price" th:text="'€' + ${user.bankAccount.amount}"></span>
+                    </div>
+                </div>
+
+                <!-- Deposit Form -->
+                <div class="deposit-section">
+                    <h4>Recharger le solde</h4>
+                    <form action="/user/deposit" method="post" class="deposit-form">
+                        <input type="number" name="amount" step="0.01" min="1"
+                               class="form-control" placeholder="Montant en €" required/>
+                        <button type="submit" class="btn btn-primary">Déposer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

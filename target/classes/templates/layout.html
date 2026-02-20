@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:replace="~{::title}">MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── Sidebar layout fragment ──────────────────────────────────────── -->
+<th:block th:fragment="layout(content)">
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">🚗</span>
+                <span class="sidebar-title">MLV Cars</span>
+            </div>
+            <div class="sidebar-user">
+                <span class="user-label">Bonjour</span>
+                <span class="user-name" th:text="${username}">Username</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li>
+                    <a th:href="@{/user/profile}" class="sidebar-link">
+                        <span class="icon">👤</span> Mon profil
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/car/list}" class="sidebar-link">
+                        <span class="icon">🚘</span> Toutes les voitures
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/rental/my}" class="sidebar-link">
+                        <span class="icon">📋</span> Mes locations
+                    </a>
+                </li>
+                <li th:if="${isAdmin}">
+                    <a th:href="@{/car/create}" class="sidebar-link">
+                        <span class="icon">➕</span> Ajouter voiture
+                    </a>
+                </li>
+                <li th:if="${isAdmin}">
+                    <a th:href="@{/user/accounts}" class="sidebar-link">
+                        <span class="icon">🏦</span> Comptes bancaires
+                    </a>
+                </li>
+                <li th:if="${isAdmin}">
+                    <a th:href="@{/rental/all}" class="sidebar-link">
+                        <span class="icon">📊</span> Toutes les locations
+                    </a>
+                </li>
+                <li class="sidebar-separator"></li>
+                <li>
+                    <a th:href="@{/auth/logout}" class="sidebar-link sidebar-logout">
+                        <span class="icon">🚪</span> Déconnexion
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div th:replace="${content}"><!-- page content injected here --></div>
+        </main>
+    </div>
+</th:block>
+
+</body>
+</html>

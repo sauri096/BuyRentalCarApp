@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Récapitulatif – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Récapitulatif de location</h1>
+        </div>
+
+        <div class="form-card">
+            <div class="summary-title">Résumé</div>
+            <table class="summary-table">
+                <tr>
+                    <td class="summary-label">Modèle de voiture</td>
+                    <td class="summary-value" th:text="${car.brand + ' ' + car.model}"></td>
+                </tr>
+                <tr>
+                    <td class="summary-label">Début de location</td>
+                    <td class="summary-value" th:text="${rentalStart}"></td>
+                </tr>
+                <tr>
+                    <td class="summary-label">Fin de location</td>
+                    <td class="summary-value" th:text="${rentalEnd}"></td>
+                </tr>
+                <tr>
+                    <td class="summary-label">Commentaire</td>
+                    <td class="summary-value" th:text="${userComment ?: '—'}"></td>
+                </tr>
+                <tr class="summary-total">
+                    <td class="summary-label">Prix total</td>
+                    <td class="summary-value price" th:text="'€' + ${rentalPrice}"></td>
+                </tr>
+                <tr th:if="${balance}">
+                    <td class="summary-label">Votre solde</td>
+                    <td class="summary-value" th:text="'€' + ${balance}"
+                        th:classappend="${balance.compareTo(rentalPrice) < 0 ? 'text-danger' : 'text-success'}"></td>
+                </tr>
+            </table>
+
+            <div th:if="${balance != null and balance.compareTo(rentalPrice) < 0}" class="alert alert-error">
+                ⚠️ Solde insuffisant. Veuillez <a th:href="@{/user/profile}">recharger votre compte</a>.
+            </div>
+
+            <form action="/rental/confirm" method="post">
+                <input type="hidden" name="carId" th:value="${car.id}"/>
+                <input type="hidden" name="rentalStart" th:value="${rentalStart}"/>
+                <input type="hidden" name="rentalEnd" th:value="${rentalEnd}"/>
+                <input type="hidden" name="userComment" th:value="${userComment}"/>
+
+                <div class="form-actions">
+                    <a th:href="@{/rental/rent/{id}(id=${car.id})}" class="btn btn-outline">← Modifier</a>
+                    <button type="submit" class="btn btn-primary"
+                            th:disabled="${balance != null and balance.compareTo(rentalPrice) < 0}">
+                        ✅ Confirmer la location
+                    </button>
+                </div>
+            </form>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

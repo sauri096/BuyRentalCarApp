@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Louer – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Louer une voiture</h1>
+            <a th:href="@{/car/list}" class="btn btn-outline">← Retour</a>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="form-card">
+            <!-- Car Summary -->
+            <div class="car-summary-box">
+                <div>
+                    <strong th:text="${car.brand + ' ' + car.model}">Voiture</strong>
+                    <span class="car-badge" th:text="${car.type}">SEDAN</span>
+                </div>
+                <div>
+                    <span class="price-tag">€<span th:text="${car.rentalPricePerDay}">50</span> / jour</span>
+                </div>
+            </div>
+
+            <form action="/rental/summary" method="post">
+                <input type="hidden" name="carId" th:value="${car.id}"/>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Date de début *</label>
+                        <input type="datetime-local" name="rentalStart" class="form-control" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>📅 Date de fin *</label>
+                        <input type="datetime-local" name="rentalEnd" class="form-control" required/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💬 Commentaire (optionnel)</label>
+                    <textarea name="userComment" class="form-control" rows="3"
+                              placeholder="Informations supplémentaires..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/car/list}" class="btn btn-outline">Annuler</a>
+                    <button type="submit" class="btn btn-primary">Voir le récapitulatif →</button>
+                </div>
+            </form>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Modifier une voiture – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Modifier la voiture</h1>
+            <a th:href="@{/car/list}" class="btn btn-outline">← Retour</a>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{/car/edit/{id}(id=${carId})}" method="post" th:object="${carDto}">
+                <div class="form-section-title">Informations générales</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <select th:field="*{type}" class="form-control">
+                            <option th:each="t : ${carTypes}" th:value="${t}" th:text="${t}"></option>
+                        </select>
+                        <span th:if="${#fields.hasErrors('type')}" class="field-error" th:errors="*{type}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Marque *</label>
+                        <input th:field="*{brand}" type="text" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('brand')}" class="field-error" th:errors="*{brand}"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Modèle *</label>
+                        <input th:field="*{model}" type="text" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('model')}" class="field-error" th:errors="*{model}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Date d'achat</label>
+                        <input th:field="*{purchaseDate}" type="date" class="form-control"/>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Tarification</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prix location / jour (€) *</label>
+                        <input th:field="*{rentalPricePerDay}" type="number" step="0.01" min="0" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('rentalPricePerDay')}" class="field-error"
+                              th:errors="*{rentalPricePerDay}"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Prix d'achat (€) *</label>
+                        <input th:field="*{carPrice}" type="number" step="0.01" min="0" class="form-control"/>
+                        <span th:if="${#fields.hasErrors('carPrice')}" class="field-error" th:errors="*{carPrice}"></span>
+                    </div>
+                </div>
+
+                <div class="form-section-title">Caractéristiques techniques</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Passagers max</label>
+                        <input th:field="*{maxPassengers}" type="number" min="1" max="20" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Vitesse max (km/h)</label>
+                        <input th:field="*{maxSpeed}" type="number" min="0" class="form-control"/>
+                    </div>
+                </div>
+
+                <div class="form-row-checks">
+                    <label class="checkbox-label">
+                        <input th:field="*{airConditioner}" type="checkbox"/>
+                        <span>Climatisation</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input th:field="*{automaticTransmission}" type="checkbox"/>
+                        <span>Transmission automatique</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input th:field="*{availableForRent}" type="checkbox"/>
+                        <span>Disponible à la location</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input th:field="*{availableForSale}" type="checkbox"/>
+                        <span>Disponible à la vente</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/car/list}" class="btn btn-outline">Annuler</a>
+                    <button type="submit" class="btn btn-primary">💾 Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

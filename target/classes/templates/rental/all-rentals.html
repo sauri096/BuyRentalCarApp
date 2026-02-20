@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Toutes les locations – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Gestion des locations</h1>
+        </div>
+
+        <h2 class="section-title">📋 Locations</h2>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>#</th><th>Utilisateur</th><th>Voiture</th>
+                    <th>Début</th><th>Fin</th><th>Prix</th><th>Statut</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${rentals.empty}">
+                    <td colspan="7" class="text-center">Aucune location.</td>
+                </tr>
+                <tr th:each="r : ${rentals}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${r.user.username}"></td>
+                    <td th:text="${r.car.brand + ' ' + r.car.model}"></td>
+                    <td th:text="${r.rentalStart}"></td>
+                    <td th:text="${r.rentalEnd}"></td>
+                    <td th:text="'€' + ${r.rentalPrice}"></td>
+                    <td>
+                        <span th:class="'badge ' + (${r.status.name() == 'CONFIRMED'} ? 'badge-green' :
+                              (${r.status.name() == 'CANCELLED'} ? 'badge-red' : 'badge-gray'))"
+                              th:text="${r.status}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title" style="margin-top:2rem">🛒 Achats</h2>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>#</th><th>Utilisateur</th><th>Voiture</th><th>Prix</th><th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${purchases.empty}">
+                    <td colspan="5" class="text-center">Aucun achat.</td>
+                </tr>
+                <tr th:each="p : ${purchases}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.user.username}"></td>
+                    <td th:text="${p.car.brand + ' ' + p.car.model}"></td>
+                    <td th:text="'€' + ${p.rentalPrice}"></td>
+                    <td th:text="${p.rentalStart}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

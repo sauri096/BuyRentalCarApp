@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Liste des voitures – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Parc automobile</h1>
+            <a th:if="${isAdmin}" th:href="@{/car/create}" class="btn btn-primary">
+                ➕ Ajouter une voiture
+            </a>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div th:if="${cars.empty}" class="empty-state">
+            <span class="empty-icon">🚗</span>
+            <p>Aucune voiture dans le parc pour le moment.</p>
+        </div>
+
+        <div th:unless="${cars.empty}" class="car-grid">
+            <div th:each="car : ${cars}" class="car-card">
+                <div class="car-card-header">
+                    <div class="car-badge" th:text="${car.type}">SEDAN</div>
+                    <div class="car-availability">
+                        <span th:if="${car.availableForRent}" class="badge badge-green">À louer</span>
+                        <span th:unless="${car.availableForRent}" class="badge badge-gray">Indisponible</span>
+                        <span th:if="${car.availableForSale}" class="badge badge-blue">À vendre</span>
+                    </div>
+                </div>
+                <div class="car-card-body">
+                    <h3 class="car-name" th:text="${car.brand + ' ' + car.model}">Audi A4</h3>
+                    <div class="car-specs">
+                        <span>👥 <span th:text="${car.maxPassengers}">4</span> pass.</span>
+                        <span>⚡ <span th:text="${car.maxSpeed}">220</span> km/h</span>
+                        <span th:if="${car.airConditioner}">❄️ Clim.</span>
+                        <span th:if="${car.automaticTransmission}">🔄 Auto.</span>
+                    </div>
+                    <div class="car-prices">
+                        <div class="price-item">
+                            <span class="price-label">Location/jour</span>
+                            <span class="price-value" th:text="'€' + ${car.rentalPricePerDay}"></span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Prix achat</span>
+                            <span class="price-value" th:text="'€' + ${car.carPrice}"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="car-card-actions">
+                    <a th:href="@{/car/view/{id}(id=${car.id})}" class="btn btn-sm btn-outline">Détails</a>
+                    <a th:if="${car.availableForRent}" th:href="@{/rental/rent/{id}(id=${car.id})}"
+                       class="btn btn-sm btn-primary">Louer</a>
+                    <a th:if="${car.availableForSale}" th:href="@{/rental/buy/{id}(id=${car.id})}"
+                       class="btn btn-sm btn-success">Acheter</a>
+                    <th:block th:if="${isAdmin}">
+                        <a th:href="@{/car/edit/{id}(id=${car.id})}" class="btn btn-sm btn-warning">Modifier</a>
+                        <form th:action="@{/car/delete/{id}(id=${car.id})}" method="post" style="display:inline;"
+                              onsubmit="return confirm('Supprimer cette voiture ?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

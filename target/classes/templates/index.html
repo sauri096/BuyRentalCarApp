@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>MLV Cars – Location & Vente de voitures</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="landing-page">
+    <header class="landing-header">
+        <div class="landing-logo">🚗 MLV Cars</div>
+        <div class="landing-nav">
+            <a th:href="@{/auth/login}" class="btn btn-outline">Se connecter</a>
+            <a th:href="@{/auth/register}" class="btn btn-primary">S'inscrire</a>
+        </div>
+    </header>
+    <section class="landing-hero">
+        <div class="hero-content">
+            <h1>Louez ou achetez<br/>la voiture de vos rêves</h1>
+            <p>Service de location et vente de véhicules premium. Simple, rapide et fiable.</p>
+            <div class="hero-actions">
+                <a th:href="@{/auth/login}" class="btn btn-primary btn-lg">Commencer</a>
+                <a th:href="@{/auth/register}" class="btn btn-outline btn-lg">Créer un compte</a>
+            </div>
+        </div>
+        <div class="hero-image">🚙</div>
+    </section>
+    <section class="landing-features">
+        <div class="feature-card">
+            <span class="feature-icon">📋</span>
+            <h3>Location flexible</h3>
+            <p>Choisissez vos dates et louez à la journée au meilleur tarif.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🛒</span>
+            <h3>Achat direct</h3>
+            <p>Achetez le véhicule de votre choix en quelques clics.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🏦</span>
+            <h3>Paiement sécurisé</h3>
+            <p>Gestion de votre compte bancaire intégrée à la plateforme.</p>
+        </div>
+    </section>
+</div>
+</body>
+</html>

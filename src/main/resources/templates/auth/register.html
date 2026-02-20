@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Inscription – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card auth-card-wide">
+        <div class="auth-logo">🚗</div>
+        <h1 class="auth-title">Créer un compte</h1>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <form action="/auth/register" method="post" th:object="${registerDto}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <input th:field="*{firstName}" type="text" class="form-control" placeholder="Jean"/>
+                    <span th:if="${#fields.hasErrors('firstName')}" class="field-error"
+                          th:errors="*{firstName}"></span>
+                </div>
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input th:field="*{lastName}" type="text" class="form-control" placeholder="Dupont"/>
+                    <span th:if="${#fields.hasErrors('lastName')}" class="field-error"
+                          th:errors="*{lastName}"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <input th:field="*{username}" type="text" class="form-control" placeholder="jeandupont"/>
+                <span th:if="${#fields.hasErrors('username')}" class="field-error"
+                      th:errors="*{username}"></span>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input th:field="*{email}" type="email" class="form-control" placeholder="jean@email.com"/>
+                <span th:if="${#fields.hasErrors('email')}" class="field-error"
+                      th:errors="*{email}"></span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input th:field="*{password}" type="password" class="form-control" placeholder="••••••"/>
+                    <span th:if="${#fields.hasErrors('password')}" class="field-error"
+                          th:errors="*{password}"></span>
+                </div>
+                <div class="form-group">
+                    <label>Confirmer</label>
+                    <input th:field="*{confirmPassword}" type="password" class="form-control" placeholder="••••••"/>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Solde initial (€)</label>
+                <input th:field="*{initialBalance}" type="number" min="0" step="0.01" class="form-control"/>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Déjà un compte ? <a th:href="@{/auth/login}">Se connecter</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

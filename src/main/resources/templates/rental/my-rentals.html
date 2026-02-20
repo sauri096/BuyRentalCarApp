@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Mes locations – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Mes locations &amp; achats</h1>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div th:if="${rentals.empty}" class="empty-state">
+            <span class="empty-icon">📋</span>
+            <p>Aucune location pour le moment.</p>
+            <a th:href="@{/car/list}" class="btn btn-primary">Voir les voitures disponibles</a>
+        </div>
+
+        <div th:unless="${rentals.empty}" class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Voiture</th>
+                    <th>Type</th>
+                    <th>Début</th>
+                    <th>Fin</th>
+                    <th>Prix</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td th:text="${rental.id}"></td>
+                    <td th:text="${rental.car.brand + ' ' + rental.car.model}"></td>
+                    <td>
+                        <span class="badge badge-gray" th:text="${rental.isPurchase ? 'ACHAT' : 'LOCATION'}"></span>
+                    </td>
+                    <td th:text="${rental.rentalStart}"></td>
+                    <td th:text="${rental.rentalEnd}"></td>
+                    <td class="price-cell" th:text="'€' + ${rental.rentalPrice}"></td>
+                    <td>
+                        <span th:class="'badge ' + (${rental.status.name() == 'CONFIRMED'} ? 'badge-green' :
+                              (${rental.status.name() == 'CANCELLED'} ? 'badge-red' : 'badge-gray'))"
+                              th:text="${rental.status}"></span>
+                    </td>
+                    <td>
+                        <form th:if="${rental.status.name() == 'CONFIRMED' and !rental.isPurchase}"
+                              th:action="@{/rental/cancel/{id}(id=${rental.id})}" method="post"
+                              onsubmit="return confirm('Annuler cette location ?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Annuler</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>

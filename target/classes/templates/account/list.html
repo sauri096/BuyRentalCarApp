@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Comptes bancaires – MLV Cars</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<th:block th:replace="~{layout :: layout(~{::content})}">
+    <th:block th:fragment="content">
+        <div class="page-header">
+            <h1 class="page-title">Comptes bancaires</h1>
+        </div>
+
+        <div class="pagination-info" th:if="${accounts}">
+            1 – <span th:text="${accounts.size()}"></span> /
+            <span th:text="${accounts.size()}"></span>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Devise</th>
+                    <th>Id</th>
+                    <th>IBAN</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Solde</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${accounts.empty}">
+                    <td colspan="7" class="text-center">Aucun compte trouvé.</td>
+                </tr>
+                <tr th:each="account : ${accounts}">
+                    <td th:text="${account.currency}"></td>
+                    <td th:text="${account.id}"></td>
+                    <td class="iban" th:text="${account.iban}"></td>
+                    <td th:text="${account.ownerFirstName}"></td>
+                    <td th:text="${account.ownerLastName}"></td>
+                    <td class="price-cell" th:text="${account.amount}"></td>
+                    <td>
+                        <a th:href="@{/user/profile}" class="table-action">Voir</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </th:block>
+</th:block>
+</body>
+</html>
